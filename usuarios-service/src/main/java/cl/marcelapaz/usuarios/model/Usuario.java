@@ -37,4 +37,9 @@ public class Usuario {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, columnDefinition = "varchar(20) default 'DOCENTE'")
     private Rol rol = Rol.DOCENTE;
+
+    @Column(length = 6)
+    private String codigoRecuperacion;
+
+    private Long codigoExpira;
 }
