@@ -3,6 +3,7 @@ package cl.marcelapaz.usuarios.service;
 import cl.marcelapaz.usuarios.dto.LoginRequest;
 import cl.marcelapaz.usuarios.dto.RegistroRequest;
 import cl.marcelapaz.usuarios.dto.UsuarioResponse;
+import cl.marcelapaz.usuarios.model.Rol;
 import cl.marcelapaz.usuarios.model.Usuario;
 import cl.marcelapaz.usuarios.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +28,7 @@ public class UsuarioService {
         usuario.setNombre(request.nombre().trim());
         usuario.setEmail(email);
         usuario.setPasswordHash(passwordEncoder.encode(request.password()));
+        usuario.setRol(request.rol() != null ? request.rol() : Rol.DOCENTE);
         return UsuarioResponse.desde(repository.save(usuario));
     }
 
