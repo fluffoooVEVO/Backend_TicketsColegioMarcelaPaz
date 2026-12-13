@@ -2,6 +2,8 @@ package cl.marcelapaz.usuarios.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -31,4 +33,13 @@ public class Usuario {
 
     @Column(nullable = false, length = 100)
     private String passwordHash;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, columnDefinition = "varchar(20) default 'DOCENTE'")
+    private Rol rol = Rol.DOCENTE;
+
+    @Column(length = 6)
+    private String codigoRecuperacion;
+
+    private Long codigoExpira;
 }
