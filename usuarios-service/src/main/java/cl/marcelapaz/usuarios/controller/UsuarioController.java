@@ -1,5 +1,6 @@
 package cl.marcelapaz.usuarios.controller;
 
+import cl.marcelapaz.usuarios.dto.ActualizarPerfilRequest;
 import cl.marcelapaz.usuarios.dto.LoginRequest;
 import cl.marcelapaz.usuarios.dto.RegistroRequest;
 import cl.marcelapaz.usuarios.dto.UsuarioResponse;
@@ -10,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -36,5 +38,10 @@ public class UsuarioController {
     @GetMapping("/{id}")
     public UsuarioResponse buscar(@PathVariable Long id) {
         return service.buscar(id);
+    }
+
+    @PutMapping("/{id}")
+    public UsuarioResponse actualizarPerfil(@PathVariable Long id, @Valid @RequestBody ActualizarPerfilRequest request) {
+        return service.actualizarPerfil(id, request);
     }
 }

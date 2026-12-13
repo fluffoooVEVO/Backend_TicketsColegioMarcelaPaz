@@ -1,5 +1,6 @@
 package cl.marcelapaz.usuarios.service;
 
+import cl.marcelapaz.usuarios.dto.ActualizarPerfilRequest;
 import cl.marcelapaz.usuarios.dto.LoginRequest;
 import cl.marcelapaz.usuarios.dto.RegistroRequest;
 import cl.marcelapaz.usuarios.dto.UsuarioResponse;
@@ -43,6 +44,18 @@ public class UsuarioService {
         return repository.findById(id)
                 .map(UsuarioResponse::desde)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado"));
+    }
+
+    public UsuarioResponse actualizarPerfil(Long id, ActualizarPerfilRequest request) {
+        Usuario usuario = repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado"));
+        String email = normalizar(request.email());
+        if (!email.equals(usuario.getEmail()) && repository.existsByEmail(email)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "El correo ya está registrado");
+        }
+        usuario.setNombre(request.nombre().trim());
+        usuario.setEmail(email);
+        return UsuarioResponse.desde(repository.save(usuario));
     }
 
     private String normalizar(String email) {
