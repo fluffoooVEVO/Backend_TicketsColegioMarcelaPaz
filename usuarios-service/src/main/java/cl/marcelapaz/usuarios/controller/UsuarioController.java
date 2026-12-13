@@ -2,6 +2,9 @@ package cl.marcelapaz.usuarios.controller;
 
 import cl.marcelapaz.usuarios.dto.ActualizarPerfilRequest;
 import cl.marcelapaz.usuarios.dto.LoginRequest;
+import cl.marcelapaz.usuarios.dto.RecuperarRequest;
+import cl.marcelapaz.usuarios.dto.RecuperarResponse;
+import cl.marcelapaz.usuarios.dto.RestablecerRequest;
 import cl.marcelapaz.usuarios.dto.RegistroRequest;
 import cl.marcelapaz.usuarios.dto.UsuarioResponse;
 import cl.marcelapaz.usuarios.service.UsuarioService;
@@ -33,6 +36,16 @@ public class UsuarioController {
     @PostMapping("/login")
     public UsuarioResponse login(@Valid @RequestBody LoginRequest request) {
         return service.login(request);
+    }
+
+    @PostMapping("/recuperar")
+    public RecuperarResponse solicitarRecuperacion(@Valid @RequestBody RecuperarRequest request) {
+        return service.solicitarRecuperacion(request);
+    }
+
+    @PostMapping("/restablecer")
+    public UsuarioResponse restablecer(@Valid @RequestBody RestablecerRequest request) {
+        return service.restablecer(request);
     }
 
     @GetMapping("/{id}")
