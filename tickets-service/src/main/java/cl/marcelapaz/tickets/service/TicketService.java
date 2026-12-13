@@ -23,6 +23,10 @@ public class TicketService {
         return repository.findByUsuarioIdOrderByFechaDesc(usuarioId);
     }
 
+    public List<Ticket> listarTodos() {
+        return repository.findAllByOrderByFechaDesc();
+    }
+
     public Ticket buscar(Long id) {
         return repository.findById(id)
         .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Ticket no encontrado"));

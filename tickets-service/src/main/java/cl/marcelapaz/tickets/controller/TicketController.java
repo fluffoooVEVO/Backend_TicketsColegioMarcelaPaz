@@ -33,6 +33,11 @@ public class TicketController {
         return service.listarPorUsuario(usuarioId);
     }
 
+    @GetMapping("/todos")
+    public List<Ticket> listarTodos() {
+        return service.listarTodos();
+    }
+
     @GetMapping("/{id}")
     public Ticket buscar(@PathVariable Long id) {
         return service.buscar(id);
